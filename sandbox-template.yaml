@@ -1,0 +1,17 @@
+# docker buildx imagetools inspect python:3.13-slim --format '{{json .Manifest.Digest}}'
+# sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+apiVersion: api.kagent.dev/v1alpha3
+kind: SandboxTemplate
+metadata:
+  name: python
+  namespace: kagent
+spec:
+  egressPolicyRefs:
+    - name: node-dependencies
+  workload:
+    image: docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+  substrate:
+    workerPoolRef:
+      name: kagent-default
+    snapshotPolicy:
+      location: s3://ate-snapshots/kagent/

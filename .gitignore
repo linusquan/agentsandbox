@@ -1,0 +1,17 @@
+# secrets / credentials
+.secret
+.env
+.env.*
+*.pem
+*.key
+kubeconfig
+kubeconfig*
+*.kubeconfig
+# build / deps / archives
+node_modules/
+.next/
+*.tar.gz
+# lab runtime output (session artifacts) and editor backups
+test/
+*.bak
+.DS_Store

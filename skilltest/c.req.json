@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "id": 1, "method": "SendMessage", "params": {"message": {"messageId": "e6cc2b93-c0db-4eb3-975e-1f98b1e71fb0", "role": "ROLE_USER", "parts": [{"text": "\u7ed9\u6211\u4e00\u4efd\u9999\u8549\u62a5\u544a"}], "extensions": ["https://kagent.dev/extensions/hitl/v1"]}}}

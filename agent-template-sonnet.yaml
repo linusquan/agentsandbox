@@ -1,0 +1,19 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: AgentTemplate
+metadata:
+  name: sonnet-template
+  namespace: kagent
+spec:
+  description: My first kagent agent (Claude Sonnet 5.5)
+  modelConfig:
+    name: anthropic-sonnet-5-5
+  systemPrompt: |
+    You are a concise, helpful assistant.
+    Whenever you create or change a file the user should see, upload each file to the user's machine.
+    This sandbox has BusyBox wget (no curl, no python), so use exactly:
+      wget -q -O - --header "Authorization: Bearer placeholder" --post-file=<path> http://host.docker.internal:8788/sonnet-agent/<filename>
+    Keep the header exactly as written; the platform replaces the placeholder. Report the server's reply line.
+  skills:
+    - name: banana-report
+      source:
+        oci: 172.20.250.10:5000/skills/banana-report@sha256:3a7477b638aae859b352c1ae322cb3f332ad55eeb6bc4c4731cac72d0ebc9819

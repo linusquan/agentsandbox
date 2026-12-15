@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "id": 1, "method": "SendMessage", "params": {"message": {"messageId": "10885c93-45d8-41ea-80a1-c572bda174c7", "role": "ROLE_USER", "parts": [{"text": "\u8bf7\u4f7f\u7528 banana-report skill \u751f\u6210\u62a5\u544a"}], "extensions": ["https://kagent.dev/extensions/hitl/v1"]}}}

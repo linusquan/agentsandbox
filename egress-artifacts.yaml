@@ -1,0 +1,13 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: EgressPolicy
+metadata:
+  name: host-artifacts
+  namespace: kagent
+spec:
+  destinations:
+    - origin: http://host.docker.internal:8788
+      authentication:
+        header: Authorization
+        prefix: "Bearer "
+        actorJwt:
+          audiences: [host-artifacts]

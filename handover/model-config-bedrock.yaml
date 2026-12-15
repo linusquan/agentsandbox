@@ -1,0 +1,15 @@
+# Bedrock 模型配置（推荐路径：原生 Bedrock provider + claude harness）
+# model 填公司给的 inference profile ID（例如 us.anthropic.claude-...），region 要和下面的 token 的 region 一致。
+# 文档里的 model 字段只写了 "Bedrock model ID"；application inference profile 的 ARN 能不能直接填 -> to verify
+apiVersion: api.kagent.dev/v1alpha3
+kind: ModelConfig
+metadata:
+  name: bedrock-claude
+  namespace: kagent
+spec:
+  provider: Bedrock
+  model: REPLACE_WITH_INFERENCE_PROFILE_ID
+  apiKeySecret: bedrock-credentials
+  apiKeySecretKey: AWS_BEARER_TOKEN_BEDROCK   # kagent 按这个固定名字找 key
+  bedrock:
+    region: REPLACE_WITH_REGION               # 例如 us-east-1；claude harness 只接受 region 这一项

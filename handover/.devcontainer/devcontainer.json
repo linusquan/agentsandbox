@@ -1,0 +1,33 @@
+{
+  // 放在 agentsandbox 仓库根目录的 .devcontainer/ 下（和各个 yaml 同级）
+  "name": "kagent-lab",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    // Docker-in-Docker：kind 节点是内层 docker 里的容器。需要 privileged（feature 会自己加）
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {},
+    // kubectl 装 latest；helm 设成 none，因为 kagent 要 Helm 3，setup.sh 里单独装
+    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": { "version": "latest", "helm": "none", "minikube": "none" },
+    "ghcr.io/devcontainers/features/aws-cli:1": {},
+    "ghcr.io/devcontainers/features/python:1": {}
+  },
+  "hostRequirements": { "cpus": 4, "memory": "8gb" },
+  "forwardPorts": [8083, 8788],
+  "portsAttributes": {
+    "8083": { "label": "kagent controller (A2A)" },
+    "8788": { "label": "artifact-receiver" }
+  },
+  // 把宿主机 ~/.aws 挂进来用 SSO / profile，不要把 key 写进任何文件。
+  // Windows 上 HOME 为空，所以拼上 USERPROFILE。宿主机没有 ~/.aws 时这行会让容器起不来，先 mkdir。
+  "mounts": [
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.aws,target=/home/vscode/.aws,type=bind"
+  ],
+  "remoteEnv": {
+    "AWS_PROFILE": "${localEnv:AWS_PROFILE}",
+    "AWS_REGION": "${localEnv:AWS_REGION}",
+    // 公司有代理时，在宿主机设好这三个变量再 rebuild（可选）
+    "HTTP_PROXY": "${localEnv:HTTP_PROXY}",
+    "HTTPS_PROXY": "${localEnv:HTTPS_PROXY}",
+    "NO_PROXY": "${localEnv:NO_PROXY}"
+  },
+  "postCreateCommand": "bash setup.sh || echo '>>> setup.sh 失败了，修好问题后手动再跑: bash setup.sh'"
+}

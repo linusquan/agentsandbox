@@ -1,0 +1,9 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: EgressPolicy
+metadata:
+  name: node-dependencies
+  namespace: kagent
+spec:
+  destinations:
+    - origin: https://registry.npmjs.org
+    - origin: https://nodejs.org

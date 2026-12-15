@@ -1,0 +1,13 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: Agent
+metadata:
+  name: sonnet-agent
+  namespace: kagent
+spec:
+  egressPolicyRefs:
+    - name: host-artifacts
+  template:
+    ref:
+      name: sonnet-template
+  harnessRef:
+    name: claude-default
